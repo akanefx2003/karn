@@ -31,16 +31,6 @@
 | **Illimité** | **Illimité** | **2 500 F / mois** |
 | **Annuel** | **Illimité** | **20 000 F / an** |
 
-## 🚀 Utilisation
-
-```mermaid
-flowchart LR
-  A[Créer un compte] --> B[Ajouter un client]
-  B --> C[Noter les achats]
-  C --> D[Envoyer le lien]
-  D --> E[Noter le paiement]
-```
-
 ## 🛠️ Technologies
 
 **HTML, CSS, JavaScript, [Supabase](https://supabase.com) (comptes et base de données) et GitHub Pages.**
