@@ -26,11 +26,20 @@
 
 | **Formule** | **Clients** | **Prix** |
 |---|---|---|
-| **Gratuit** | **12** | **0 F** |
-| **Basic** | **20** | **1 000 F / mois** |
-| **Max** | **30** | **2 000 F / mois** |
-| **Pro** | **Illimité** | **3 500 F / mois** |
-| **Annuel** | **Illimité** | **10 000 F / an** |
+| **Gratuit** (après 14 jours illimités) | **15** | **0 F** |
+| **Boutique** | **60** | **1 500 F / mois** |
+| **Illimité** | **Illimité** | **2 500 F / mois** |
+| **Annuel** | **Illimité** | **20 000 F / an** |
+
+## 🚀 Utilisation
+
+```mermaid
+flowchart LR
+  A[Créer un compte] --> B[Ajouter un client]
+  B --> C[Noter les achats]
+  C --> D[Envoyer le lien]
+  D --> E[Noter le paiement]
+```
 
 ## 🛠️ Technologies
 
