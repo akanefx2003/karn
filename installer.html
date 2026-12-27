@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger Sama Karné</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4ed8"><link rel="apple-touch-icon" href="icon-192.png">
+<style>body{margin:0;background:#f3f4f6;color:#111827;font:600 16px/1.5 Roboto,system-ui,Arial,sans-serif}main{max-width:440px;margin:auto;padding:24px 16px;text-align:center}section{background:#fff;border-radius:18px;padding:20px;margin-bottom:12px;box-shadow:0 1px 4px #0002}img{width:96px;height:96px;border-radius:22px}h1{margin:10px 0 0}button,a{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border-radius:12px;border:1px solid #1d4ed8;font:inherit;font-weight:800;text-decoration:none;background:#fff;color:#1d4ed8}button{background:#1d4ed8;color:#fff}ol{text-align:left;padding-left:22px}</style></head><body><main>
+<section><img src="icon-192.png" alt=""><h1>Sama Karné</h1><p>Le carnet de notes pour boutiquier</p>
+<button id="b">📲 Installer l’application</button><p id="m" role="status"></p><a href="./">Ouvrir sans installer</a></section>
+<section><b>Si l’installation ne s’ouvre pas</b><ol><li><b>Android :</b> ouvrez cette page dans Chrome, touchez ⋮ puis « Ajouter à l’écran d’accueil ».</li><li><b>iPhone :</b> ouvrez-la dans Safari, touchez Partager puis « Sur l’écran d’accueil ».</li></ol></section>
+</main><script>
+let p=null;const m=document.getElementById("m");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();p=e});
+addEventListener("appinstalled",()=>m.textContent="Installé ! Cherchez l’icône Sama Karné.");
+document.getElementById("b").onclick=async()=>{if(!p){m.textContent="Suivez les étapes ci-dessous (ou l’application est déjà installée).";return}p.prompt();await p.userChoice;p=null};
+</script></body></html>
