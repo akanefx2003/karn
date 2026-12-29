@@ -1,11 +1,11 @@
 create table if not exists public.avatars (
   k text primary key,
   img text not null check (length(img) < 40000
-    and (img ~ '^([0-7]|h[0-3]|[gp][0-9]{1,3})$' or img like 'data:image/jpeg;base64,%'))
+    and (img ~ '^([0-7]|h[0-3]|[gp][0-9]{1,3}|[0-9]{1,7}-[0-9]{1,3})$' or img like 'data:image/jpeg;base64,%'))
 );
 alter table public.avatars drop constraint if exists avatars_img_check;
 alter table public.avatars add constraint avatars_img_check check (length(img) < 40000
-  and (img ~ '^([0-7]|h[0-3]|[gp][0-9]{1,3})$' or img like 'data:image/jpeg;base64,%'));
+  and (img ~ '^([0-7]|h[0-3]|[gp][0-9]{1,3}|[0-9]{1,7}-[0-9]{1,3})$' or img like 'data:image/jpeg;base64,%'));
 alter table public.avatars enable row level security;
 revoke all on public.avatars from anon, authenticated;
 
@@ -16,10 +16,17 @@ begin
     where clients @> jsonb_build_array(jsonb_build_object('k', jeton))) then
     raise exception 'INCONNU';
   end if;
-  if image ~ '^[hp]' and not exists (select 1 from public.carnets c,
-    jsonb_array_elements(c.clients) x,
-    jsonb_array_elements(coalesce(x->'h','[]'::jsonb)) l
-    where x->>'k' = jeton and (l->>'m')::numeric < 0) then
+  -- plus de photos personnelles côté client
+  if image like 'data:%' then
+    raise exception 'INTERDIT';
+  end if;
+  -- total payé nécessaire : 0 = gratuit, 1 = premium, sinon le montant écrit dans le code
+  if (select coalesce(sum(-(l->>'m')::numeric), 0) from public.carnets c,
+      jsonb_array_elements(c.clients) x,
+      jsonb_array_elements(coalesce(x->'h','[]'::jsonb)) l
+      where x->>'k' = jeton and (l->>'m')::numeric < 0)
+    < case when image ~ '^[0-9]+-' then split_part(image,'-',1)::numeric
+           when image ~ '^[hp]' then 1 else 0 end then
     raise exception 'VERROUILLE';
   end if;
   insert into public.avatars values (jeton, image)
